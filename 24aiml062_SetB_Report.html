@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>24aiml062 — MediSlot SET B Report</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1a1a1a; background: #fff; font-size: 13px; line-height: 1.6; }
+  .page { max-width: 900px; margin: 0 auto; padding: 32px 40px; }
+
+  /* Cover */
+  .cover { text-align: center; padding: 80px 40px; border-bottom: 3px solid #174F3B; margin-bottom: 40px; }
+  .cover .logo { font-size: 42px; font-weight: 800; color: #174F3B; letter-spacing: -1px; }
+  .cover .sub { font-size: 16px; color: #4F8C70; margin-top: 6px; font-weight: 600; }
+  .cover h1 { font-size: 22px; margin-top: 32px; color: #1a1a1a; }
+  .cover .meta { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 40px; max-width: 500px; margin-left: auto; margin-right: auto; text-align: left; }
+  .cover .meta-row { display: flex; justify-content: space-between; border-bottom: 1px solid #e5f0e9; padding: 4px 0; }
+  .cover .meta-row span:first-child { font-weight: 600; color: #174F3B; }
+
+  /* Sections */
+  h2 { font-size: 17px; color: #174F3B; border-left: 4px solid #174F3B; padding-left: 10px; margin: 32px 0 12px; }
+  h3 { font-size: 14px; color: #2b3330; margin: 20px 0 8px; font-weight: 700; }
+  p { margin-bottom: 10px; }
+  ul, ol { padding-left: 20px; margin-bottom: 10px; }
+  li { margin-bottom: 4px; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12.5px; }
+  th { background: #174F3B; color: #fff; padding: 8px 10px; text-align: left; }
+  td { padding: 7px 10px; border-bottom: 1px solid #e5f0e9; }
+  tr:nth-child(even) td { background: #f5f6f3; }
+
+  /* Code blocks */
+  pre { background: #f0f4f2; border: 1px solid #cfe0d6; border-radius: 6px; padding: 12px 14px; font-size: 11.5px; overflow-x: auto; margin: 10px 0; white-space: pre-wrap; word-break: break-all; }
+  code { background: #e5f0e9; padding: 1px 5px; border-radius: 3px; font-size: 12px; }
+
+  /* Badges */
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #fff; }
+  .badge-green { background: #174F3B; }
+  .badge-blue { background: #2563eb; }
+  .badge-orange { background: #ea580c; }
+  .badge-grey { background: #6b7280; }
+
+  /* Screenshot placeholder */
+  .screenshot-box {
+    border: 2px dashed #4F8C70; border-radius: 8px;
+    padding: 20px; text-align: center; color: #4F8C70;
+    background: #f5f6f3; margin: 12px 0; font-weight: 600;
+    min-height: 120px; display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 6px;
+  }
+  .screenshot-box .label { font-size: 13px; color: #174F3B; }
+  .screenshot-box .hint { font-size: 11px; color: #6b7280; font-weight: 400; }
+
+  /* SHA box */
+  .sha-box { background: #174F3B; color: #fff; border-radius: 8px; padding: 14px 18px; margin: 12px 0; font-family: monospace; font-size: 13px; word-break: break-all; }
+
+  /* Info box */
+  .info-box { background: #e5f0e9; border-left: 4px solid #174F3B; border-radius: 0 6px 6px 0; padding: 10px 14px; margin: 10px 0; }
+
+  /* Page break */
+  .break { page-break-after: always; }
+
+  @media print {
+    body { font-size: 12px; }
+    .page { padding: 20px 28px; }
+    .cover { padding: 50px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- COVER PAGE -->
+  <div class="cover break">
+    <div class="logo">MediSlot</div>
+    <div class="sub">Clinic Appointment Booking System</div>
+    <h1>ITUE301 — Advanced Web Development Frameworks<br/>Open-Book Practical Examination — SET B</h1>
+    <div class="meta">
+      <div class="meta-row"><span>Roll Number</span><span>24aiml062</span></div>
+      <div class="meta-row"><span>Batch</span><span>C</span></div>
+      <div class="meta-row"><span>Subject Code</span><span>ITUE301</span></div>
+      <div class="meta-row"><span>Examination</span><span>SET B</span></div>
+      <div class="meta-row"><span>University</span><span>CHARUSAT</span></div>
+      <div class="meta-row"><span>Date</span><span>December 2026</span></div>
+    </div>
+    <div style="margin-top:36px;">
+      <div style="font-weight:600;color:#4F8C70;margin-bottom:8px;">GitHub Repository</div>
+      <code>https://github.com/24aiml062/itue301-universityexam-24aiml062-batchC</code>
+    </div>
+    <div class="sha-box" style="margin-top:16px;max-width:600px;margin-left:auto;margin-right:auto;">
+      Final Commit SHA: 5f9786c1eb6e4a79c1d86b993cae1667b04f3d0d
+    </div>
+  </div>
+
+  <!-- SECTION 1 — PROBLEM STATEMENT -->
+  <h2>1. Problem Statement</h2>
+  <p>A multi-speciality clinic currently accepts appointments over the phone and records them in a register. This causes four key problems:</p>
+  <ul>
+    <li>Two patients may be assigned the same doctor and time slot (double-booking)</li>
+    <li>Patients cannot view their own bookings without calling the clinic</li>
+    <li>The doctor list lookup becomes slow during busy periods</li>
+    <li>Appointment management lacks organisation and status tracking</li>
+  </ul>
+  <p><strong>MediSlot</strong> solves these problems by providing an online booking system where patients browse doctors and book/track appointments, doctors manage availability and advance consultation statuses, and frequently accessed data is served from a cache with asynchronous reminder processing.</p>
+
+  <!-- SECTION 2 — TECHNOLOGY STACK -->
+  <h2>2. Technology Stack</h2>
+  <table>
+    <tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
+    <tr><td>Frontend</td><td>React 19, Vite 8</td><td>UI framework and build tool</td></tr>
+    <tr><td>Routing</td><td>React Router DOM 7</td><td>Client-side routing</td></tr>
+    <tr><td>State</td><td>React Context API + useState</td><td>AuthContext — user, token, role</td></tr>
+    <tr><td>HTTP Client</td><td>Axios</td><td>Frontend API requests</td></tr>
+    <tr><td>Backend</td><td>Node.js + Express.js</td><td>REST API server</td></tr>
+    <tr><td>Database</td><td>MongoDB Atlas + Mongoose 7</td><td>Persistent data storage</td></tr>
+    <tr><td>Authentication</td><td>jsonwebtoken + bcryptjs</td><td>JWT (1 h) + password hashing</td></tr>
+    <tr><td>Cache</td><td>node-cache</td><td>In-process TTL cache (60 s)</td></tr>
+    <tr><td>Async events</td><td>Node.js EventEmitter</td><td>Fire-and-forget appointment reminders</td></tr>
+    <tr><td>Performance</td><td>React.lazy() + Suspense</td><td>Lazy-loaded DoctorPanel chunk</td></tr>
+    <tr><td>Config</td><td>dotenv</td><td>.env + .env.example</td></tr>
+  </table>
+
+  <!-- SECTION 3 — USER ROLES -->
+  <h2>3. User Roles and Functionality</h2>
+  <table>
+    <tr><th>Role</th><th>How Created</th><th>Capabilities</th></tr>
+    <tr><td><span class="badge badge-blue">patient</span></td><td>Public /register</td><td>Browse doctors, book appointments, view own appointments, cancel booked appointments</td></tr>
+    <tr><td><span class="badge badge-green">doctor</span></td><td>Seed script (linked to Doctor record)</td><td>Toggle own availability, advance appointment status (booked→checked-in→in-consultation→completed)</td></tr>
+    <tr><td><span class="badge badge-grey">admin</span></td><td>Seed script</td><td>Login confirmation only — no additional functionality</td></tr>
+  </table>
+
+  <!-- SECTION 4 — API ENDPOINTS -->
+  <h2>4. API Endpoint Table</h2>
+  <table>
+    <tr><th>Method</th><th>Endpoint</th><th>Access</th><th>Description</th></tr>
+    <tr><td>POST</td><td>/api/v1/auth/register</td><td>Public</td><td>Patient registration (role always forced to patient)</td></tr>
+    <tr><td>POST</td><td>/api/v1/auth/login</td><td>Public</td><td>Login for all roles — returns JWT</td></tr>
+    <tr><td>GET</td><td>/api/v1/doctors</td><td>Public</td><td>List all doctors (cached, X-Cache header)</td></tr>
+    <tr><td>PATCH</td><td>/api/v1/doctors/:id</td><td>Doctor</td><td>Toggle own availability (invalidates cache)</td></tr>
+    <tr><td>POST</td><td>/api/v1/appointments</td><td>Patient</td><td>Book appointment (server calculates fee, emits reminder)</td></tr>
+    <tr><td>GET</td><td>/api/v1/appointments/my</td><td>Patient</td><td>View own appointments, sorted newest first</td></tr>
+    <tr><td>PATCH</td><td>/api/v1/appointments/:id/cancel</td><td>Patient (owner)</td><td>Cancel own booked appointment (frees slot)</td></tr>
+    <tr><td>PATCH</td><td>/api/v1/appointments/:id/status</td><td>Doctor (owner)</td><td>Advance status — only next step allowed</td></tr>
+  </table>
+
+  <!-- SECTION 5 — AUTHENTICATION -->
+  <h2>5. Authentication Design</h2>
+  <ul>
+    <li>Registration always assigns <code>role: patient</code> — any client-submitted role is silently ignored</li>
+    <li>Passwords hashed with <strong>bcryptjs</strong> (10 salt rounds), stored with <code>select: false</code> — never returned in any response</li>
+    <li>Login returns a <strong>JWT</strong> containing <code>&#123; id, role &#125;</code> with 1-hour expiry</li>
+    <li><code>authGuard</code> middleware reads <code>Authorization: Bearer &lt;token&gt;</code>, verifies the JWT, attaches <code>req.user = &#123; id, role &#125;</code></li>
+    <li><code>authorize(...roles)</code> middleware checks <code>req.user.role</code> and returns HTTP 403 if not permitted</li>
+    <li>Doctor accounts carry a <code>doctorId</code> reference linking the User record to the Doctor collection record</li>
+  </ul>
+
+  <!-- SECTION 6 — MONGODB SCHEMAS -->
+  <h2>6. MongoDB Schemas</h2>
+  <h3>User</h3>
+  <pre>name, email (unique, lowercase), password (select:false), phone (10-digit), role (patient|doctor|admin), doctorId (ref Doctor — only for doctor accounts)</pre>
+  <h3>Doctor</h3>
+  <pre>name, specialization, consultationFee (100–5000), isAvailable (default true)</pre>
+  <h3>Appointment</h3>
+  <pre>appointmentNo (unique), patientId (ref User), doctorId (ref Doctor),
+date (UTC midnight), timeSlot (enum 8 slots), visitType (in-person|video),
+fee (server-calculated), status (booked|checked-in|in-consultation|completed|cancelled)
+
+Indexes:
+  { doctorId: 1, date: 1, timeSlot: 1 }   — slot clash queries
+  { patientId: 1, date: -1 }              — my appointments sort</pre>
+
+  <!-- SECTION 7 — FEE CALCULATION -->
+  <h2>7. Fee Calculation</h2>
+  <div class="info-box">
+    <strong>In-person:</strong> fee = consultationFee<br/>
+    <strong>Video:</strong> fee = Math.round(consultationFee × 0.80)<br/>
+    Example: consultationFee ₹500 → in-person ₹500, video ₹400
+  </div>
+  <p>The fee is <strong>always calculated on the server</strong>. Any fee value submitted by the client is ignored. The frontend derives the displayed fee during render from the selected doctor and visit type — it is never stored in a separate state variable.</p>
+
+  <!-- SECTION 8 — RICHARDSON MATURITY MODEL -->
+  <h2>8. Richardson Maturity Model</h2>
+  <div class="info-box">
+    <strong>Level 2</strong> — MediSlot uses meaningful HTTP verbs (GET, POST, PATCH), resource-based URIs (<code>/doctors</code>, <code>/appointments/:id/cancel</code>), and correct HTTP status codes (201, 400, 401, 403, 409). It does not implement HATEOAS hypermedia controls, so it does not reach Level 3.
+  </div>
+
+  <!-- SECTION 9 — LAZY LOADING -->
+  <h2>9. Lazy Loading — DoctorPanel</h2>
+  <p><code>DoctorPanel</code> is loaded with <code>React.lazy()</code> wrapped in <code>Suspense</code>. Its JavaScript chunk is not downloaded on initial application load — it downloads only when the user navigates to <code>/doctor</code>.</p>
+  <table>
+    <tr><th>Build</th><th>Main bundle (gzip)</th><th>DoctorPanel chunk (gzip)</th></tr>
+    <tr><td>Before lazy loading</td><td>106.89 kB</td><td>— (included in main)</td></tr>
+    <tr><td>After lazy loading</td><td>106.89 kB</td><td>1.13 kB (separate chunk)</td></tr>
+  </table>
+  <pre>dist/assets/DoctorPanel-CEm_oHA-.js    3.02 kB │ gzip: 1.13 kB   ← separate lazy chunk
+dist/assets/index-CL4xB5K1.js        329.62 kB │ gzip: 106.89 kB  ← main bundle</pre>
+
+  <!-- SECTION 10 — CACHING -->
+  <h2>10. Caching — node-cache</h2>
+  <p>GET /api/v1/doctors is cached using <code>node-cache</code> with TTL 60 seconds and cache key <code>doctors:all</code>. Each response includes an <code>X-Cache: MISS</code> or <code>X-Cache: HIT</code> header. When a doctor updates availability, the cache key is deleted so the next GET reflects the change.</p>
+  <table>
+    <tr><th>Request</th><th>Server response time</th><th>Source</th></tr>
+    <tr><td>MISS 1</td><td>35.39 ms</td><td>MongoDB Atlas</td></tr>
+    <tr><td>MISS 2</td><td>34.44 ms</td><td>MongoDB Atlas</td></tr>
+    <tr><td>MISS 3</td><td>35.16 ms</td><td>MongoDB Atlas</td></tr>
+    <tr><td><strong>Avg MISS</strong></td><td><strong>35.0 ms</strong></td><td></td></tr>
+    <tr><td>HIT 1</td><td>0.59 ms</td><td>node-cache (in-process memory)</td></tr>
+    <tr><td>HIT 2</td><td>0.70 ms</td><td>node-cache (in-process memory)</td></tr>
+    <tr><td>HIT 3</td><td>0.60 ms</td><td>node-cache (in-process memory)</td></tr>
+    <tr><td><strong>Avg HIT</strong></td><td><strong>0.63 ms</strong></td><td></td></tr>
+  </table>
+  <div class="info-box">HIT requests are served ~55× faster than MISS because they never leave the Node.js process — no network round-trip to MongoDB Atlas is required.</div>
+
+  <!-- SECTION 11 — EVENT-DRIVEN -->
+  <h2>11. Event-Driven Asynchronous Processing</h2>
+  <p>A custom <code>AppointmentEventEmitter</code> class extends Node.js <code>EventEmitter</code>. One shared instance is exported from <code>events/appointmentEvents.js</code>.</p>
+  <p>When an appointment is saved, the booking controller emits <code>appointment-booked</code> and immediately returns HTTP 201 — without waiting for the reminder. The listener in <code>listeners/reminderListener.js</code> catches the event, logs <code>[REMINDER] start</code>, waits 2 seconds (simulated SMS), then logs <code>[REMINDER] done</code>.</p>
+  <pre>[POST] [/api/v1/appointments] [201] [194.60 ms]        ← API responded first
+[REMINDER] start 2026-12-08T09:48:01.340Z appointment=MS1796723281280603
+[REMINDER] done  2026-12-08T09:48:03.343Z appointment=MS1796723281280603  ← 2s later</pre>
+  <div class="info-box">The requestLogger entry appears <strong>before</strong> [REMINDER] done — confirming the API response is never delayed by the reminder.</div>
+
+  <!-- SECTION 12 — SCALING ANALYSIS -->
+  <h2>12. Scaling Analysis</h2>
+  <h3>node-cache</h3>
+  <p>node-cache is in-process memory. Each backend instance holds its own independent cache. Invalidating on one instance does not affect the others. A shared external cache such as <strong>Redis</strong> would be required for cache consistency across multiple instances.</p>
+  <h3>EventEmitter</h3>
+  <p>EventEmitter is in-process. An event emitted on one instance is not received by other instances. A distributed message broker such as <strong>RabbitMQ or AWS SQS</strong> would be needed to reliably fan reminders across all instances.</p>
+  <h3>Slot-clash check</h3>
+  <p>The current implementation uses a pre-save query to check for conflicts. Under a load balancer, two requests on different instances could pass the check simultaneously and both write, creating a double booking. A database-level unique index on <code>&#123; doctorId, date, timeSlot &#125;</code> (filtering out cancelled status) or a MongoDB atomic <code>findOneAndUpdate</code> with upsert would eliminate this race condition.</p>
+  <h3>Stateless architecture</h3>
+  <p>JWT authentication is stateless and works correctly across all instances. All mutable state lives in MongoDB Atlas (shared). Only the in-process cache and EventEmitter need to move to shared infrastructure for a true multi-instance deployment.</p>
+
+  <!-- SECTION 13 — FOLDER STRUCTURE -->
+  <h2>13. Project Folder Structure</h2>
+  <pre>itue301-universityexam-24aiml062-batchC/
+├── frontend/
+│   ├── src/
+│   │   ├── components/     AppointmentCard.jsx, NavBar.jsx, ProtectedRoute.jsx
+│   │   ├── pages/          LoginPage.jsx, RegisterPage.jsx, BookAppointmentPage.jsx,
+│   │   │                   MyAppointmentsPage.jsx, DoctorPanel.jsx (lazy),
+│   │   │                   AdminConfirmationPage.jsx (lazy)
+│   │   ├── context/        AuthContext.jsx
+│   │   ├── services/       api.js
+│   │   ├── App.jsx         (React.lazy + Suspense + BrowserRouter)
+│   │   └── main.jsx
+│   ├── .env.example
+│   └── package.json
+├── backend/
+│   ├── config/             db.js
+│   ├── models/             User.js, Doctor.js, Appointment.js, index.js
+│   ├── middleware/         authGuard.js, authorize.js, requestLogger.js,
+│   │                       validateAppointment.js, errorHandler.js
+│   ├── controllers/        authController.js, doctorController.js, appointmentController.js
+│   ├── routes/             authRoutes.js, doctorRoutes.js, appointmentRoutes.js
+│   ├── services/           appointmentService.js, doctorCache.js
+│   ├── events/             appointmentEvents.js
+│   ├── listeners/          reminderListener.js
+│   ├── scripts/            seed.js
+│   ├── .env.example
+│   └── server.js
+├── evidence/
+├── README.md
+└── 24aiml062_SetB_Report.pdf</pre>
+
+  <!-- SECTION 14 — GIT COMMITS -->
+  <h2>14. Git Commit History</h2>
+  <table>
+    <tr><th>SHA</th><th>Commit Message</th></tr>
+    <tr><td><code>5f9786c</code></td><td>docs: add cache timings, build output and server log evidence files</td></tr>
+    <tr><td><code>4ad681b</code></td><td>docs: add complete README with API table, cache timings, bundle sizes and scaling analysis</td></tr>
+    <tr><td><code>d36f729</code></td><td>fix: include appointment _id in booking and my-appointments responses</td></tr>
+    <tr><td><code>04f720d</code></td><td>feat: build React patient booking, appointments, doctor panel (lazy) and auth pages</td></tr>
+    <tr><td><code>5c4e61c</code></td><td>feat: implement auth, doctor (cached) and appointment APIs with event-driven reminders</td></tr>
+    <tr><td><code>5b5b6a3</code></td><td>feat: add authGuard, authorize, requestLogger, validateAppointment and error handling middleware</td></tr>
+    <tr><td><code>134fc4c</code></td><td>feat: add User/Doctor/Appointment Mongoose schemas with indexes and secure seed script</td></tr>
+    <tr><td><code>d8de541</code></td><td>chore: initialize MediSlot project structure (Express backend skeleton + Vite React frontend)</td></tr>
+  </table>
+  <div class="sha-box">Final Commit SHA: 5f9786c1eb6e4a79c1d86b993cae1667b04f3d0d</div>
+
+  <!-- SECTION 15 — SCREENSHOTS -->
+  <h2>15. Required Evidence Screenshots</h2>
+
+  <h3>Screenshot 1 — MyAppointmentsPage with AppointmentCards, status badges and both filters</h3>
+  <div class="screenshot-box">
+    <div class="label">📸 PASTE SCREENSHOT HERE</div>
+    <div class="hint">Browser → http://localhost:5173 → Login as patient → My Appointments</div>
+  </div>
+
+  <h3>Screenshot 2 — POST /api/v1/appointments returning HTTP 201</h3>
+  <div class="screenshot-box">
+    <div class="label">📸 PASTE SCREENSHOT HERE</div>
+    <div class="hint">Thunder Client → POST http://localhost:5000/api/v1/appointments → 201 Created</div>
+  </div>
+
+  <h3>Screenshot 3 — HTTP 409 for a double-booked slot</h3>
+  <div class="screenshot-box">
+    <div class="label">📸 PASTE SCREENSHOT HERE</div>
+    <div class="hint">Thunder Client → same POST body again → 409 Conflict</div>
+  </div>
+
+  <h3>Screenshot 4 — Build output showing DoctorPanel chunk + DevTools Network under Slow 3G</h3>
+  <div class="screenshot-box">
+    <div class="label">📸 PASTE SCREENSHOT HERE</div>
+    <div class="hint">Terminal npm run build output + Chrome DevTools Network tab (Slow 3G) on /doctor</div>
+  </div>
+
+  <h3>Screenshot 5 — Thunder Client headers showing X-Cache: MISS and X-Cache: HIT</h3>
+  <div class="screenshot-box">
+    <div class="label">📸 PASTE SCREENSHOT HERE</div>
+    <div class="hint">Thunder Client → GET http://localhost:5000/api/v1/doctors → Headers tab → X-Cache: MISS then HIT</div>
+  </div>
+
+  <h3>Screenshot 6 — Console log showing POST requestLogger entry before [REMINDER] done</h3>
+  <div class="screenshot-box">
+    <div class="label">📸 PASTE SCREENSHOT HERE</div>
+    <div class="hint">Backend terminal showing [POST][/api/v1/appointments][201] BEFORE [REMINDER] done</div>
+  </div>
+
+  <h3>Screenshot 7 — MongoDB Atlas Data Explorer showing a saved Appointment document</h3>
+  <div class="screenshot-box">
+    <div class="label">📸 PASTE SCREENSHOT HERE</div>
+    <div class="hint">Atlas → Data Explorer → medislot → appointments collection → one document</div>
+  </div>
+
+  <!-- SECTION 16 — TESTING RESULTS -->
+  <h2>16. Testing Results</h2>
+  <table>
+    <tr><th>Test</th><th>Expected</th><th>Result</th></tr>
+    <tr><td>Patient registration</td><td>201</td><td>✅ Pass</td></tr>
+    <tr><td>Duplicate email registration</td><td>409</td><td>✅ Pass</td></tr>
+    <tr><td>Role override attempt (submit role:doctor)</td><td>role=patient forced</td><td>✅ Pass</td></tr>
+    <tr><td>Patient login</td><td>200 + JWT</td><td>✅ Pass</td></tr>
+    <tr><td>Doctor login</td><td>200 + JWT</td><td>✅ Pass</td></tr>
+    <tr><td>Admin login</td><td>200 + JWT</td><td>✅ Pass</td></tr>
+    <tr><td>Invalid password</td><td>401</td><td>✅ Pass</td></tr>
+    <tr><td>No token on protected route</td><td>401</td><td>✅ Pass</td></tr>
+    <tr><td>Patient → update doctor status (wrong role)</td><td>403</td><td>✅ Pass</td></tr>
+    <tr><td>Patient → update availability (wrong role)</td><td>403</td><td>✅ Pass</td></tr>
+    <tr><td>Successful booking (in-person)</td><td>201 + appointmentNo</td><td>✅ Pass</td></tr>
+    <tr><td>Video fee = consultationFee × 0.80</td><td>₹400 (from ₹500)</td><td>✅ Pass</td></tr>
+    <tr><td>Double-book same slot</td><td>409</td><td>✅ Pass</td></tr>
+    <tr><td>Unavailable doctor booking</td><td>400</td><td>✅ Pass</td></tr>
+    <tr><td>Past date booking</td><td>400</td><td>✅ Pass</td></tr>
+    <tr><td>Cancel booked appointment</td><td>200 + cancelled</td><td>✅ Pass</td></tr>
+    <tr><td>Cancel non-booked appointment</td><td>400</td><td>✅ Pass</td></tr>
+    <tr><td>Cancel another patient's appointment</td><td>403</td><td>✅ Pass</td></tr>
+    <tr><td>booked → checked-in</td><td>200</td><td>✅ Pass</td></tr>
+    <tr><td>checked-in → in-consultation</td><td>200</td><td>✅ Pass</td></tr>
+    <tr><td>in-consultation → completed</td><td>200</td><td>✅ Pass</td></tr>
+    <tr><td>Skipped transition (booked → in-consultation)</td><td>400</td><td>✅ Pass</td></tr>
+    <tr><td>Backward transition (completed → booked)</td><td>400</td><td>✅ Pass</td></tr>
+    <tr><td>X-Cache MISS on first GET /doctors</td><td>MISS</td><td>✅ Pass</td></tr>
+    <tr><td>X-Cache HIT on second GET /doctors</td><td>HIT</td><td>✅ Pass</td></tr>
+    <tr><td>Cache invalidated after availability update</td><td>MISS</td><td>✅ Pass</td></tr>
+    <tr><td>API response before [REMINDER] done</td><td>201 logged first</td><td>✅ Pass</td></tr>
+    <tr><td>Listener error does not crash server</td><td>Server stays up</td><td>✅ Pass</td></tr>
+  </table>
+
+  <!-- FOOTER -->
+  <div style="margin-top:40px;padding-top:16px;border-top:2px solid #174F3B;text-align:center;color:#4F8C70;font-size:12px;">
+    MediSlot — ITUE301 SET B &nbsp;|&nbsp; Roll No: 24aiml062 &nbsp;|&nbsp; Batch C &nbsp;|&nbsp;
+    <code>5f9786c1eb6e4a79c1d86b993cae1667b04f3d0d</code>
+  </div>
+
+</div>
+</body>
+</html>
