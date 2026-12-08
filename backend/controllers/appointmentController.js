@@ -64,6 +64,7 @@ exports.bookAppointment = async (req, res, next) => {
       success: true,
       message: 'Appointment booked successfully.',
       data: {
+        id: populated._id,
         appointmentNo: populated.appointmentNo,
         doctorName: populated.doctorId.name,
         specialization: populated.doctorId.specialization,
