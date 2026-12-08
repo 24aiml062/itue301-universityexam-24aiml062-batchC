@@ -77,7 +77,13 @@ export default function BookAppointmentPage() {
         </label>
 
         <label>Date
-          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} required />
+          <input
+            type="date"
+            value={date}
+            min={new Date().toISOString().split('T')[0]}
+            onChange={(e) => setDate(e.target.value)}
+            required
+          />
         </label>
 
         <label>Time slot
