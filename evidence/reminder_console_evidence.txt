@@ -1,0 +1,12 @@
+===== BACKEND SERVER LOG - EVENT ORDERING EVIDENCE =====
+
+[REMINDER] start 2026-12-08T10:14:22.520Z appointment=MS1796724862472627
+[POST] [/api/v1/appointments] [201] [220.00 ms]
+[REMINDER] done  2026-12-08T10:14:24.520Z appointment=MS1796724862472627 doctor=Dr. Ananya Sharma slot=10:30
+
+The [POST][201] line is logged BEFORE [REMINDER] done.
+API returned HTTP 201 without waiting for the 2-second reminder.
+
+===== CACHE EVIDENCE =====
+[GET] [/api/v1/doctors] [200] [49.88 ms]   X-Cache: MISS (MongoDB query)
+[GET] [/api/v1/doctors] [200] [0.76 ms]    X-Cache: HIT  (in-process cache)
