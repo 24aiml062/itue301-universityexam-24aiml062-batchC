@@ -1,0 +1,21 @@
+Cache performance — GET /api/v1/doctors
+Measured from requestLogger server-side response times
+======================================================
+
+MISS 1 : 35.39 ms   (MongoDB Atlas query)
+MISS 2 : 34.44 ms
+MISS 3 : 35.16 ms
+Avg MISS: 35.0 ms
+
+HIT 1  :  0.59 ms   (served from node-cache in-process memory)
+HIT 2  :  0.70 ms
+HIT 3  :  0.60 ms
+Avg HIT:  0.63 ms
+
+Cache invalidation verified:
+- PATCH /api/v1/doctors/:id clears the cache key doctors:all
+- Next GET returns X-Cache: MISS and re-fetches from MongoDB
+- Subsequent GET returns X-Cache: HIT
+
+Interpretation:
+HIT requests are ~55x faster than MISS because they never leave the Node.js process.

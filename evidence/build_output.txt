@@ -1,0 +1,17 @@
+Frontend production build output — npm run build
+================================================
+
+vite v8.4.2 building client environment for production...
+✓ 94 modules transformed.
+
+dist/index.html                                  0.45 kB │ gzip:   0.29 kB
+dist/assets/index-lzq2O51Y.css                   2.88 kB │ gzip:   1.06 kB
+dist/assets/AdminConfirmationPage-BC7Bj4Cr.js    0.50 kB │ gzip:   0.30 kB
+dist/assets/DoctorPanel-CEm_oHA-.js              3.02 kB │ gzip:   1.13 kB   ← separate lazy chunk
+dist/assets/index-CL4xB5K1.js                  329.62 kB │ gzip: 106.89 kB
+
+✓ built in 236ms
+
+DoctorPanel-CEm_oHA-.js is a separate chunk produced by React.lazy().
+It is NOT included in the main bundle.
+It downloads only when the user navigates to /doctor.

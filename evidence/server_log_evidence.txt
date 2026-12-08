@@ -1,0 +1,26 @@
+Backend server console log — event ordering evidence
+====================================================
+
+Key extract showing:
+1. POST /api/v1/appointments returns HTTP 201 (requestLogger logs it)
+2. [REMINDER] start fires immediately after (non-blocking)
+3. [REMINDER] done appears ~2 seconds AFTER the API response — proving the response
+   was never delayed by the reminder.
+
+[POST] [/api/v1/appointments] [201] [194.60 ms]        ← API responded
+[REMINDER] start 2026-12-08T09:48:01.340Z appointment=MS1796723281280603
+[POST] [/api/v1/appointments] [201] [198.95 ms]
+[REMINDER] done  2026-12-08T09:48:03.343Z appointment=MS1796723281280603 patientId=... doctor=Dr. Ananya Sharma date=2027-05-01 slot=09:00
+
+The [POST] logger entry appears BEFORE [REMINDER] done — confirming fire-and-forget behaviour.
+
+Full test results verified:
+- Register 201 / duplicate 409
+- Patient login 200 / Doctor login 200 / Admin login 200
+- Book 201 / double-book 409 / past date 400 / unavailable doctor 400
+- Video fee 400 (500 * 0.80) ✓
+- Status: checked-in ✓ / in-consultation ✓ / completed ✓
+- Skip transition 400 ✓ / backward transition 400 ✓
+- Cancel 200 / cancel non-booked 400 / cancel other patient 403
+- X-Cache MISS → HIT → MISS after invalidation ✓
+- No token 401 / wrong role 403 ✓
